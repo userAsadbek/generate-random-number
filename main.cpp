@@ -1,33 +1,36 @@
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
+
 
 using namespace std;
 
 int main() {
-    // Initialize random seed
-    srand(static_cast<unsigned int>(time(0)));
-
-    // Generate two random numbers between 10 and 50
-    int num1 = rand() % 41 + 10;  // (max-min+1)+min
-    int num2 = rand() % 41 + 10;
-
-    // Display the numbers
-    cout << "What is the sum of " << num1 << " and " << num2 << "? ";
-
-    // Get user's answer
-    int userAnswer;
-    cin >> userAnswer;
-
-    // Calculate correct answer
-    int correctAnswer = num1 + num2;
-
-    // Check answer
-    if (userAnswer == correctAnswer) {
-        cout << "Congratulations! Your answer is correct." << endl;
-    } else {
-        cout << "Incorrect. The correct answer is " << correctAnswer << "." << endl;
+ int package=99,quantity;
+    cout<<"Enter the quantity of package:";
+    cin>>quantity;
+    if ( quantity>=10 && quantity<20) {
+        double discount=0.2;
+        double price= quantity*package*(1-discount);
+    cout<<"yoy get discount of 20% and ";
+        cout<<"Your price:"<<price<<endl;
     }
+    else if (quantity>=20 && quantity<50) {
+        double discount=0.3;
+        double price= quantity*package*(1-discount);
+        cout<<"yoy get discount of 30% and ";
+        cout<<"Your price:"<<price<<endl;
+    }
+    else if (quantity>=50 && quantity<100) {
+        double discount=0.4;
+        double price= quantity*package*(1-discount);
 
+        cout<<"yoy get discount of 40% and ";
+        cout<<"Your price:"<<price<<endl;
+    }
+    else if (quantity>=100) {
+        double discount=0.5;
+        double price= quantity*package*(1-discount);
+        cout<<"yoy get discount of 50% and ";
+        cout<<"Your price:"<<price<<endl;
+    }
     return 0;
 }
